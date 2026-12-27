@@ -209,7 +209,7 @@ a:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
   border-radius: 8px;
   object-fit: cover;
 }
-.card[href="https://sometech-lp.github.io/"] > .card-icon { outline: 1px solid #fff; outline-offset: -1px; }
+.card#salon-hp > .card-icon { outline: 1px solid #fff; outline-offset: -1px; }
 .primary .card-icon { width: 3rem; height: 3rem; }
 .card-body { flex: 1 1 auto; min-width: 0; }
 .card-title { display: block; font-size: 1rem; font-weight: 700; line-height: 1.45; }
@@ -307,6 +307,16 @@ footer { padding: 1.85rem 0 2.2rem; color: var(--mute); font: 400 .8125rem/1.5 v
 }
 .availability::before { width: .38rem; height: .38rem; border-radius: 50%; background: #f2c77f; content: ""; }
 .app-panel { grid-column: 1 / -1; }
+@media (max-width: 410px) {
+  .app-panel .feature.primary { gap: .375rem; padding-inline: .55rem; }
+  .app-panel .feature.primary .card-title { font-size: .875rem; }
+  .app-panel .pitch { padding-inline-start: .5rem; }
+}
+@media (max-width: 375px) {
+  .app-panel .feature.primary { grid-template-columns: auto minmax(0, 1fr); gap: .5rem .75rem; }
+  .app-panel .pitch { grid-column: 1 / -1; padding: .5rem 0 0; border: 0; border-top: 1px solid #43788a; }
+  .app-panel .feature.primary .card-title { font-size: 1rem; }
+}
 .install {
   border: 1px solid #3b6576;
   border-top: 0;
@@ -371,15 +381,23 @@ footer { padding: 1.85rem 0 2.2rem; color: var(--mute); font: 400 .8125rem/1.5 v
 .hp-open .card-title {letter-spacing:0; white-space:nowrap;}
 .hp-open .card-note {margin-top:.25rem; color:#c2d2e1; font-weight:500}
 .hp-open .card-note::after {content:" ›"; color:#95deeb}
-.hp-open .opening,.campaign-open {
+.card .opening,.campaign-open {
  display:flex; align-items:center; gap:.43em; width:fit-content;
  color:#8ceaca; font-size:.81rem; font-weight:700; line-height:1.55;
  letter-spacing:.055em; white-space:nowrap;
 }
-.hp-open .opening {margin-bottom:.18rem}
-.hp-open .opening::before,.campaign-open::before {
+.card .opening {margin-bottom:.18rem}
+.card .opening::before,.campaign-open::before {
  content:"";width:.49em;height:.49em;border-radius:50%;background:#74ecc1;
  box-shadow:0 0 0 3px #74ecc113,0 0 9px #74ecc144;
+}
+.app-panel .app-free {
+ color:#a2f6ff;
+ text-shadow:0 0 5px #21eaff66,0 0 10px #00c8ff40;
+}
+.app-panel .app-free::before {
+ background:#54efff;
+ box-shadow:0 0 0 3px #21eaff16,0 0 8px #21eaff99;
 }
 .hp-open .offer {
  display:flex;align-items:center;justify-content:center;gap:clamp(.65rem,2vw,1.5rem);
@@ -388,63 +406,58 @@ footer { padding: 1.85rem 0 2.2rem; color: var(--mute); font: 400 .8125rem/1.5 v
 }
 .hp-open .offer strong {color:#ffd08a;font:700 clamp(1.75rem,3.7vw,2.45rem)/1.1 Arial,sans-serif;letter-spacing:-.035em;white-space:nowrap}
 .hp-open .offer strong span {font-size:.65em;letter-spacing:0}
-.hp-open .offer-label,.hp-open .offer-end {letter-spacing:.04em;font-size:.87rem;white-space:nowrap}
+.hp-open .offer-end {letter-spacing:.04em;font-size:.87rem;white-space:nowrap}
 @media(max-width:780px){
  .hp-open .offer {flex-direction:column;gap:.08rem;}
- .hp-open .offer-label,.hp-open .offer-end {font-size:.77rem}
+ .hp-open .offer-end {font-size:.77rem}
  .hp-open .offer strong {font-size:1.68rem}
  .hp-open .card-title {font-size:clamp(.84rem,3.9vw,1rem)}
  .hp-open .card-note {font-size:.76rem}
- .hp-open .opening {font-size:.76rem}
+ .card .opening {font-size:.76rem}
 }
 @media(max-width:470px){
  .card.hp-open {grid-template-columns:auto minmax(0,1fr) minmax(0,.89fr)}
 }
 @media(max-width:359px){
  .hp-open .offer strong{font-size:1.34rem}
- .hp-open .offer-end,.hp-open .offer-label,.hp-open .card-note {font-size:.69rem}
+ .hp-open .offer-end,.hp-open .card-note {font-size:.69rem}
  .card.hp-open {gap:.4rem;padding-inline:.45rem}
  .hp-open .offer{padding-left:.28rem}
  .hp-open .card-title {font-size:.8rem}
 }
 
 
-.monitor-until,.monitor-limit{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;letter-spacing:0;line-height:1.5;font-family:"Noto Sans JP","Yu Gothic UI",sans-serif;}
+.monitor-until{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;letter-spacing:0;line-height:1.5;font-family:"Noto Sans JP","Yu Gothic UI",sans-serif;}
 .monitor-until{gap:6px;color:#e4edf6;font-weight:550;font-size:13px}
 .monitor-until svg{flex:none;color:#97dbe9}
-.monitor-limit{gap:0;padding:4px 10px 5px;border-radius:4px;background:#ffdb9d;color:#352213;font-size:13px;font-weight:700;line-height:1.35}
-.monitor-limit b{font:750 19px/1 Arial,sans-serif;margin:0 3px;letter-spacing:0}
 @media(max-width:400px){
  .monitor-until{font-size:12px;gap:4px}
- .monitor-limit{font-size:12px;padding:4px 7px}
- .monitor-limit b{font-size:17px}
 }
 
 .card.hp-open{grid-template-columns:auto minmax(0,1fr) auto auto;gap:clamp(14px,2vw,30px);padding-block:1rem}
-.card.hp-open .offer{display:grid;grid-template-columns:auto auto;column-gap:12px;row-gap:0;align-content:center;text-align:left;padding:4px clamp(12px,2.8vw,36px);border-left:1px solid #3b5867;border-right:1px solid #85694788}
-.hp-open .offer strong{grid-area:1/2/3/3;letter-spacing:-.04em}
-.hp-open .offer-label,.hp-open .offer-end{font-size:13px}
+.card.hp-open .offer{display:flex;flex-direction:column;gap:2px;text-align:center;padding:4px clamp(12px,2.8vw,36px);border-left:1px solid #3b5867;border-right:1px solid #85694788}
+.hp-open .offer strong{letter-spacing:-.04em}
+.hp-open .offer-end{font-size:13px}
 .hp-open .offer-terms{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:0 6px}
 .hp-open .monitor-until{font-size:14px}
 @media(max-width:879px){
  .card.hp-open{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:12px 10px;padding-block:14px}
  .card.hp-open .offer{display:flex;flex-direction:column;gap:1px;border-right:0;text-align:center;padding:0 0 0 9px}
  .hp-open .offer strong{font-size:28px}
- .hp-open .offer-terms{grid-column:1/-1;flex-direction:row;justify-content:space-evenly;gap:6px;padding:11px 0 0;border-top:1px solid #819caa48}
+ .hp-open .offer-terms{grid-column:1/-1;flex-direction:row;justify-content:center;gap:6px;padding:11px 0 0;border-top:1px solid #819caa48}
  .hp-open .monitor-until{font-size:13px}
 }
 @media(max-width:470px){
  .card.hp-open{grid-template-columns:auto minmax(0,1fr) minmax(0,.89fr);gap:10px 7px;padding:12px 10px}
- .hp-open .offer-terms{justify-content:space-between;padding-top:10px}
+ .hp-open .offer-terms{padding-top:10px}
  .hp-open .monitor-until{font-size:clamp(11px,3.14vw,13px);gap:4px}
  .hp-open .offer strong{font-size:26px}
- .hp-open .offer-label,.hp-open .offer-end{font-size:12px}
+ .hp-open .offer-end{font-size:12px}
 }
 @media(max-width:359px){
  .card.hp-open{padding-inline:7px;gap:9px 6px}
  .hp-open .offer strong{font-size:22px}
  .hp-open .monitor-until svg{display:none}
- .hp-open .monitor-limit{font-size:11px;padding:4px 6px}
  .hp-open .offer-end{font-size:11px}
 }
 
@@ -839,6 +852,7 @@ footer { padding: 1.85rem 0 2.2rem; color: var(--mute); font: 400 .8125rem/1.5 v
         <a class="card feature primary" href="https://sometech-lp.github.io/app/">
           <img class="card-icon" src="data:image/webp;base64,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" alt="" width="46" height="46">
           <span class="card-body">
+            <span class="opening app-free">完全無料</span>
             <span class="card-title">染めテクアプリ</span>
             <span class="card-note">ブラウザで開く</span>
           </span>
@@ -887,8 +901,8 @@ footer { padding: 1.85rem 0 2.2rem; color: var(--mute); font: 400 .8125rem/1.5 v
           <span class="card-title">ホームページ制作</span>
           <span class="card-note">実例・料金を見る</span>
         </span>
-        <span class="offer"><span class="offer-label">モニター枠</span><strong>50<span>% OFF</span></strong><span class="offer-end">キャンペーン</span></span>
-        <span class="offer-terms"><time class="monitor-until" datetime="2027-03-31"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 2v4m8-4v4M2 9h16M6 13h2m4 0h2"/></svg>2027年3月31日（水）まで</time><span class="monitor-limit">残り<b>5</b>名様限定</span></span>
+        <span class="offer"><strong>50<span>% OFF</span></strong><span class="offer-end">キャンペーン中</span></span>
+        <span class="offer-terms"><time class="monitor-until" datetime="2027-03-31"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 2v4m8-4v4M2 9h16M6 13h2m4 0h2"/></svg>2027年3月31日（水）まで</time></span>
       </a>
 
       <a class="card" href="https://www.instagram.com/sometech_shimizu" target="_blank" rel="noopener">
